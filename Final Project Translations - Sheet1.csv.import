@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dmk8coc6mkarp"
+
+[deps]
+
+files=["res://Final Project Translations - Sheet1.en.translation", "res://Final Project Translations - Sheet1.zh_CN.translation"]
+
+source_file="res://Final Project Translations - Sheet1.csv"
+dest_files=["res://Final Project Translations - Sheet1.en.translation", "res://Final Project Translations - Sheet1.zh_CN.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

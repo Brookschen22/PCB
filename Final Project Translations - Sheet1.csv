@@ -1,0 +1,15 @@
+keys,en,zh_CN
+START_SCREEN_LABEL,Originated by\nTeam Shanghai Alice,原作\n上海爱丽丝幻乐团
+GAME_START_BUTTON,Game Start,开始游戏
+SETTINGS_BUTTON,Settings,设置
+EXIT_GAME_BUTTON,Exit Game,退出游戏
+SETTING_PANEL_TITLE,Settings,设置
+MUSIC_VOLUME_LABEL,Music Volume,音乐音量
+SOUND_EFFECTS_VOLUME_LABEL,Sound Effects Volume,音效音量
+LANGUAGE_LABEL,Language,语言
+LANGUAGE_ENGLISH,English,英语
+LANGUAGE_CHINESE,Chinese,中文
+FULLSCREEN_LABEL,Full Screen,全屏
+RESOLUTION_LABEL,Resolution,分辨率
+BACK_BUTTON,Back,返回
+SETTING_NOTICE,   * Some changes will take effect after reboot,   * 部分改动在重启后生效

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c5nkfgplakpcb"]
+
+[ext_resource type="Script" uid="uid://vmva3omxtvy8" path="res://scripts/audio_player.gd" id="1_uacmn"]
+[ext_resource type="AudioStream" uid="uid://wh2fbyllbo4a" path="res://assets/musics/th07_01.mp3" id="2_syohv"]
+
+[node name="AudioPlayer" type="Node2D" unique_id=1920590570]
+script = ExtResource("1_uacmn")
+
+[node name="MusicPlayer" type="Node2D" parent="." unique_id=1397513861]
+
+[node name="MainMenu" type="AudioStreamPlayer2D" parent="MusicPlayer" unique_id=1185528433]
+stream = ExtResource("2_syohv")
+bus = &"Music"

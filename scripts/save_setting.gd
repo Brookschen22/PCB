@@ -1,0 +1,17 @@
+extends Node
+
+const SAVE_PATH = "res://save/settings.json"
+
+func save_setting(music_volume, sound_effect_volume, language, fullscreen, resolution):
+	var data = {"music_volume": music_volume,
+		"sound_effect_volume": sound_effect_volume,
+		"language": language,
+		"fullscreen": fullscreen,
+		"resolution": resolution}
+	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	file.store_string(JSON.stringify(data))
+
+func read_setting():
+	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var data = JSON.parse_string(file.get_as_text())
+	return data
