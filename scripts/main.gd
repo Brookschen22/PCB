@@ -15,7 +15,7 @@ func music_play(music_state):
 func set_settings():
 	$AudioPlayer.set_music_volume(settings_data["music_volume"])
 	$AudioPlayer.set_sound_effect_volume(settings_data["sound_effect_volume"])
-	TranslationServer.set_locale(settings_data["language"])
+	TranslationServer.set_locale(Global.index_to_language(settings_data["language"])
 	if settings_data["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:

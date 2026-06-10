@@ -3,7 +3,6 @@ var game_state: GameState
 var font = load("res://assets/fonts/zpix.ttf")
 var sound_effect_volume = 100
 
-
 enum GameState{
 	STARTSCREEN,
 	MAINMENU,
@@ -33,3 +32,17 @@ func set_all_text_color(node, color):
 		for i in node.get_children():
 			set_all_text_color(i, color)
 	return
+
+func index_to_language(index):
+	match index:
+		0:
+			return "en"
+		1:
+			return "zh_CN"
+
+func language_to_index(language):
+	match language:
+		"en":
+			return 0
+		"zh_CN":
+			return 1

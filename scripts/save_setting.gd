@@ -1,4 +1,9 @@
 extends Node
+var default_setting_data = {"music_volume": 100,
+		"sound_effect_volume": 100,
+		"language": 1,
+		"fullscreen": 0,
+		"resolution": 0}
 
 const SAVE_PATH = "res://save/settings.json"
 

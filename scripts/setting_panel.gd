@@ -4,6 +4,7 @@ var isSetup = false
 var setting_data = SaveSetting.read_setting()
 
 func _ready() -> void:
+	setting_data = SaveSetting.default_setting_data
 	TranslationServer.set_locale("zh_s")
 	display_settings()
 
@@ -27,7 +28,11 @@ func setup():
 	Global.set_all_font_size(get_node("MarginContainer/AllItems/SettingPanelTitle"), 20)
 	Global.set_font(get_node("MarginContainer"))
 	Global.set_all_text_color(get_node("MarginContainer"), Color.BLACK)
-	
+	$MarginContainer/AllItems/HBoxContainer/Buttons/MusicVolumeSlider.value = setting_data["music_volume"]
+	$MarginContainer/AllItems/HBoxContainer/Buttons/SoundEffectsVolumeSlider.value = setting_data["sound_effect_volume"]
+	$MarginContainer/AllItems/HBoxContainer/Buttons/LanguageOption.selected = setting_data["language"]
+	$MarginContainer/AllItems/HBoxContainer/Buttons/FullscreenCheck.toggle_mode = setting_data["fullscreen"]
+	$MarginContainer/AllItems/HBoxContainer/Buttons/ResolutionOption.selected = setting_data["resolution"]
 
 func _on_back_button_pressed() -> void:
 	emit_signal("setting_closed")
@@ -37,7 +42,7 @@ func _on_back_button_pressed() -> void:
 func save():
 	SaveSetting.save_setting($MarginContainer/AllItems/HBoxContainer/Buttons/MusicVolumeSlider.value,
 		$MarginContainer/AllItems/HBoxContainer/Buttons/SoundEffectsVolumeSlider.value,
-		TranslationServer.get_locale(),
+		$MarginContainer/AllItems/HBoxContainer/Buttons/LanguageOption.get_selected_id(),
 		$MarginContainer/AllItems/HBoxContainer/Buttons/FullscreenCheck.button_pressed,
 		$MarginContainer/AllItems/HBoxContainer/Buttons/ResolutionOption.get_selected_id())
 
