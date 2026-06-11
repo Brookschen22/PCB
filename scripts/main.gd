@@ -6,16 +6,10 @@ func _ready() -> void:
 	AudioPlayer.play_music.emit(AudioPlayer.MusicState.MAINMENU)
 	$GUI/MainScreen.display_main_screen()
 
-func music_play(music_state):
-	match music_state:
-		AudioPlayer.MusicState.MAINMENU:
-			music_stop()
-			$AudioPlayer/MusicPlayer/MainMenu.play()
-
 func set_settings():
 	$AudioPlayer.set_music_volume(settings_data["music_volume"])
 	$AudioPlayer.set_sound_effect_volume(settings_data["sound_effect_volume"])
-	TranslationServer.set_locale(Global.index_to_language(settings_data["language"])
+	TranslationServer.set_locale(Global.index_to_language(settings_data["language"]))
 	if settings_data["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
@@ -36,3 +30,9 @@ func music_stop():
 	for i in $AudioPlayer/MusicPlayer.get_children():
 		if i.is_playing():
 			i.stop()
+			
+func music_play(music_state):
+	match music_state:
+		AudioPlayer.MusicState.MAINMENU:
+			music_stop()
+			$AudioPlayer/MusicPlayer/MainMenu.play()

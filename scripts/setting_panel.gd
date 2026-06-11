@@ -3,10 +3,10 @@ signal setting_closed
 var isSetup = false
 var setting_data = SaveSetting.read_setting()
 
-func _ready() -> void:
-	setting_data = SaveSetting.default_setting_data
-	TranslationServer.set_locale("zh_s")
-	display_settings()
+#func _ready() -> void:
+	#setting_data = SaveSetting.default_setting_data
+	#TranslationServer.set_locale("zh_s")
+	#display_settings()
 
 func display_settings():
 	if not isSetup:
@@ -28,10 +28,12 @@ func setup():
 	Global.set_all_font_size(get_node("MarginContainer/AllItems/SettingPanelTitle"), 20)
 	Global.set_font(get_node("MarginContainer"))
 	Global.set_all_text_color(get_node("MarginContainer"), Color.BLACK)
+	if not setting_data:
+		setting_data = SaveSetting.default_setting_data
 	$MarginContainer/AllItems/HBoxContainer/Buttons/MusicVolumeSlider.value = setting_data["music_volume"]
 	$MarginContainer/AllItems/HBoxContainer/Buttons/SoundEffectsVolumeSlider.value = setting_data["sound_effect_volume"]
 	$MarginContainer/AllItems/HBoxContainer/Buttons/LanguageOption.selected = setting_data["language"]
-	$MarginContainer/AllItems/HBoxContainer/Buttons/FullscreenCheck.toggle_mode = setting_data["fullscreen"]
+	$MarginContainer/AllItems/HBoxContainer/Buttons/FullscreenCheck.button_pressed = setting_data["fullscreen"]
 	$MarginContainer/AllItems/HBoxContainer/Buttons/ResolutionOption.selected = setting_data["resolution"]
 
 func _on_back_button_pressed() -> void:

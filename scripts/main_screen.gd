@@ -48,4 +48,5 @@ func _on_settings_button_pressed() -> void:
 	$SettingPanel.visible = true
 
 func _on_exit_game_button_pressed() -> void:
+	$SettingPanel.save()
 	get_tree().quit()
