@@ -37,6 +37,7 @@ func setup():
 	$MarginContainer/AllItems/HBoxContainer/Buttons/ResolutionOption.selected = setting_data["resolution"]
 
 func _on_back_button_pressed() -> void:
+	save()
 	emit_signal("setting_closed")
 	hide()
 	

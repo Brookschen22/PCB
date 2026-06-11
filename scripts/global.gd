@@ -33,12 +33,13 @@ func set_all_text_color(node, color):
 			set_all_text_color(i, color)
 	return
 
-func index_to_language(index):
+func index_to_language(index) -> String:
 	match index:
-		0:
+		0.0, 0:
 			return "en"
-		1:
+		1.0, 1:
 			return "zh_CN"
+	return ""
 
 func language_to_index(language):
 	match language:

@@ -2,10 +2,9 @@ extends Control
 signal start_screen_finished
 var isSetup = false
 
-#func _ready() -> void:
-	#DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	#print(DisplayServer.window_get_mode())
-	#display()
+func _ready() -> void:
+	TranslationServer.set_locale("zh_CN")
+	display()
 
 func display():
 	if not isSetup:

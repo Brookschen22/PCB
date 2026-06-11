@@ -2,14 +2,19 @@ extends Node
 var settings_data = SaveSetting.read_setting()
 
 func _ready() -> void:
+	print(settings_data)
+	#TranslationServer.set_locale(Global.index_to_language(settings_data["language"]))
+	TranslationServer.set_locale("zh_CN")
 	AudioPlayer.play_music.connect(music_play)
 	AudioPlayer.play_music.emit(AudioPlayer.MusicState.MAINMENU)
+	set_settings()
 	$GUI/MainScreen.display_main_screen()
 
 func set_settings():
+	if not settings_data:
+		settings_data = SaveSetting.default_setting_data
 	$AudioPlayer.set_music_volume(settings_data["music_volume"])
 	$AudioPlayer.set_sound_effect_volume(settings_data["sound_effect_volume"])
-	TranslationServer.set_locale(Global.index_to_language(settings_data["language"]))
 	if settings_data["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
