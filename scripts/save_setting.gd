@@ -13,10 +13,13 @@ func save_setting(music_volume, sound_effect_volume, language, fullscreen, resol
 		"language": language,
 		"fullscreen": fullscreen,
 		"resolution": resolution}
+	print("Save setting data: %s", data)
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	file.store_string(JSON.stringify(data))
+	print("Finish writing data")
 
 func read_setting():
 	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
 	var data = JSON.parse_string(file.get_as_text())
+	print("Get setting data: %s", data)
 	return data

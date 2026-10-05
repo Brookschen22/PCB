@@ -21,6 +21,10 @@ Global="*uid://t6tjktrd71rd"
 SaveSetting="*uid://bk1vi7pf2gjp"
 AudioPlayer="*uid://vmva3omxtvy8"
 
+[debug]
+
+file_logging/enable_file_logging=true
+
 [display]
 
 window/size/initial_position_type=4
@@ -32,10 +36,6 @@ window/stretch/aspect="ignore"
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
-
-[internationalization]
-
-locale/translations=PackedStringArray("res://Final Project Translations - Sheet1.en.translation", "res://Final Project Translations - Sheet1.zh.translation")
 
 [physics]
 

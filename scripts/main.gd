@@ -2,23 +2,32 @@ extends Node
 var settings_data = SaveSetting.read_setting()
 
 func _ready() -> void:
-	print(settings_data)
+	print("Setting Data: %s", settings_data)
 	#TranslationServer.set_locale(Global.index_to_language(settings_data["language"]))
 	TranslationServer.set_locale("zh_CN")
+	print("Set localization to %s", TranslationServer.get_locale())
 	AudioPlayer.play_music.connect(music_play)
+	print("Connected play_music signal to music_play function")
 	AudioPlayer.play_music.emit(AudioPlayer.MusicState.MAINMENU)
+	print("Play MainMenu music")
 	set_settings()
+	print("Finish setting settings")
 	$GUI/MainScreen.display_main_screen()
 
 func set_settings():
 	if not settings_data:
 		settings_data = SaveSetting.default_setting_data
+		print("Empty setting_data, change to default setting")
 	$AudioPlayer.set_music_volume(settings_data["music_volume"])
+	print("Set music volume to %f", settings_data["music_volume"])
 	$AudioPlayer.set_sound_effect_volume(settings_data["sound_effect_volume"])
+	print("Set sound effect volume to %f", settings_data["sound_effect_volume"])
 	if settings_data["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		print("Set window fullscreen")
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		print("Set window windowed")
 	match settings_data["resolution"]:
 		0:
 			DisplayServer.window_set_size(Vector2(1280,720))
@@ -30,14 +39,18 @@ func set_settings():
 			DisplayServer.window_set_size(Vector2(2560,1440))
 		4:
 			DisplayServer.window_set_size(Vector2(3840,2160))
+	print("Set resolution to choice %d", settings_data["resolution"])
+
 
 func music_stop():
 	for i in $AudioPlayer/MusicPlayer.get_children():
 		if i.is_playing():
 			i.stop()
+			print("Stop music %s", i)
 			
 func music_play(music_state):
 	match music_state:
 		AudioPlayer.MusicState.MAINMENU:
 			music_stop()
 			$AudioPlayer/MusicPlayer/MainMenu.play()
+			print("Play MainMenu music")
