@@ -37,6 +37,10 @@ window/stretch/aspect="ignore"
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://Perfect Cherry Blossom.en.translation", "res://Perfect Cherry Blossom.zh_CN.translation")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

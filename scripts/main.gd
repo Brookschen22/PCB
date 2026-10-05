@@ -3,8 +3,7 @@ var settings_data = SaveSetting.read_setting()
 
 func _ready() -> void:
 	print("Setting Data: %s", settings_data)
-	#TranslationServer.set_locale(Global.index_to_language(settings_data["language"]))
-	TranslationServer.set_locale("zh_CN")
+	TranslationServer.set_locale(Global.index_to_language(settings_data["language"]))
 	print("Set localization to %s", TranslationServer.get_locale())
 	AudioPlayer.play_music.connect(music_play)
 	print("Connected play_music signal to music_play function")
