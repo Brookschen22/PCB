@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dn2jl8fxflytl" path="res://assets/placeholder/images (1).png" id="3_4hl3i"]
 [ext_resource type="FontFile" uid="uid://bn735f30b34h3" path="res://assets/fonts/zpix.ttf" id="4_4hl3i"]
 
+[sub_resource type="Theme" id="Theme_sugp2"]
+default_font = ExtResource("4_4hl3i")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wilal"]
 texture = ExtResource("2_i1njt")
 
@@ -367,6 +370,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_sugp2")
 theme_override_styles/panel = SubResource("StyleBoxTexture_wilal")
 script = ExtResource("1_xtyyo")
 

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ca7g6cydjohj1"]
+
+[ext_resource type="Script" uid="uid://bbqceooq80f3r" path="res://scripts/character_selection.gd" id="1_q54je"]
+[ext_resource type="Texture2D" uid="uid://wnu3se8wxlg0" path="res://assets/placeholder/download.jpeg" id="2_dd54q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fhc70"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_oeobm"]
+
+[node name="CharacterSelection" type="Panel" unique_id=1466809853]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fhc70")
+script = ExtResource("1_q54je")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=782922486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 250
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 250
+theme_override_constants/margin_bottom = 100
+
+[node name="Reimu" type="HBoxContainer" parent="MarginContainer" unique_id=2119738942]
+layout_mode = 2
+
+[node name="ReimuPicture" type="TextureRect" parent="MarginContainer/Reimu" unique_id=465797921]
+custom_minimum_size = Vector2(225, 448)
+layout_mode = 2
+theme = SubResource("Theme_oeobm")
+texture = ExtResource("2_dd54q")
+expand_mode = 1
+
+[node name="ReimuDescription" type="VBoxContainer" parent="MarginContainer/Reimu" unique_id=1342308111]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="MarginContainer/Reimu/ReimuDescription" unique_id=1303619908]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="MarginContainer/Reimu/ReimuDescription" unique_id=1685160139]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=101434859]

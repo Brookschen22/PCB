@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cjs28p0yhhobr"
+
+[deps]
+
+files=["res://assets/localization/Start Screen.en.translation", "res://assets/localization/Start Screen.zh.translation"]
+
+source_file="res://assets/localization/Start Screen.csv"
+dest_files=["res://assets/localization/Start Screen.en.translation", "res://assets/localization/Start Screen.zh.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
