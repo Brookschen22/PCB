@@ -1,12 +1,213 @@
 [gd_scene format=3 uid="uid://ca7g6cydjohj1"]
 
+[ext_resource type="FontFile" uid="uid://bn735f30b34h3" path="res://assets/fonts/zpix.ttf" id="1_o5bvq"]
 [ext_resource type="Script" uid="uid://bbqceooq80f3r" path="res://scripts/character_selection.gd" id="1_q54je"]
 [ext_resource type="Texture2D" uid="uid://wnu3se8wxlg0" path="res://assets/placeholder/download.jpeg" id="2_dd54q"]
+
+[sub_resource type="Theme" id="Theme_dd54q"]
+default_font = ExtResource("1_o5bvq")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fhc70"]
 bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Theme" id="Theme_oeobm"]
+
+[sub_resource type="Animation" id="Animation_o5bvq"]
+resource_name = "Marisa_left"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Marisa:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-864, 162)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Marisa:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_l56u2"]
+resource_name = "Marisa_right"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Marisa:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1140, 162)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Marisa:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_7xed0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Reimu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Reimu:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Marisa:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Marisa:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sakuya:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sakuya:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wh1ae"]
+resource_name = "Reimu_left"
+length = 0.25
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Reimu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-864, 162)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Reimu:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_cqj7k"]
+resource_name = "Sakuya_right"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sakuya:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1440, 162)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sakuya:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iixut"]
+_data = {
+&"Marisa_left": SubResource("Animation_o5bvq"),
+&"Marisa_right": SubResource("Animation_l56u2"),
+&"RESET": SubResource("Animation_7xed0"),
+&"Reimu_left": SubResource("Animation_wh1ae"),
+&"Sakuya_right": SubResource("Animation_cqj7k")
+}
 
 [node name="CharacterSelection" type="Panel" unique_id=1466809853]
 anchors_preset = 15
@@ -14,10 +215,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_dd54q")
 theme_override_styles/panel = SubResource("StyleBoxFlat_fhc70")
 script = ExtResource("1_q54je")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=782922486]
+[node name="Reimu" type="MarginContainer" parent="." unique_id=782922486]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,23 +231,147 @@ theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 250
 theme_override_constants/margin_bottom = 100
 
-[node name="Reimu" type="HBoxContainer" parent="MarginContainer" unique_id=2119738942]
+[node name="HBoxContainer" type="HBoxContainer" parent="Reimu" unique_id=2119738942]
 layout_mode = 2
+theme_override_constants/separation = 70
 
-[node name="ReimuPicture" type="TextureRect" parent="MarginContainer/Reimu" unique_id=465797921]
+[node name="ReimuPicture" type="TextureRect" parent="Reimu/HBoxContainer" unique_id=465797921]
 custom_minimum_size = Vector2(225, 448)
 layout_mode = 2
 theme = SubResource("Theme_oeobm")
 texture = ExtResource("2_dd54q")
 expand_mode = 1
 
-[node name="ReimuDescription" type="VBoxContainer" parent="MarginContainer/Reimu" unique_id=1342308111]
+[node name="ReimuDescription" type="VBoxContainer" parent="Reimu/HBoxContainer" unique_id=1342308111]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HSeparator" type="HSeparator" parent="Reimu/HBoxContainer/ReimuDescription" unique_id=1851715816]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="Name" type="Label" parent="MarginContainer/Reimu/ReimuDescription" unique_id=1303619908]
+[node name="Name" type="Label" parent="Reimu/HBoxContainer/ReimuDescription" unique_id=1303619908]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "REIMU_NAME"
+
+[node name="Title" type="Label" parent="Reimu/HBoxContainer/ReimuDescription" unique_id=1104852045]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "REIMU_TITLE"
+
+[node name="Description" type="Label" parent="Reimu/HBoxContainer/ReimuDescription" unique_id=1685160139]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "REIMU_DESCRIPTION"
+autowrap_mode = 3
+
+[node name="Marisa" type="MarginContainer" parent="." unique_id=159528337]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1152.0
+offset_right = 1152.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 250
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 250
+theme_override_constants/margin_bottom = 100
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Marisa" unique_id=453308822]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="MarisaPicture" type="TextureRect" parent="Marisa/HBoxContainer" unique_id=2088611797]
+custom_minimum_size = Vector2(225, 448)
+layout_mode = 2
+theme = SubResource("Theme_oeobm")
+texture = ExtResource("2_dd54q")
+expand_mode = 1
+
+[node name="MarisaDescription" type="VBoxContainer" parent="Marisa/HBoxContainer" unique_id=403362360]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HSeparator" type="HSeparator" parent="Marisa/HBoxContainer/MarisaDescription" unique_id=1770014937]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="Description" type="Label" parent="MarginContainer/Reimu/ReimuDescription" unique_id=1685160139]
+[node name="Name" type="Label" parent="Marisa/HBoxContainer/MarisaDescription" unique_id=38531737]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "MARISA_NAME"
+
+[node name="Title" type="Label" parent="Marisa/HBoxContainer/MarisaDescription" unique_id=884963420]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "MARISA_TITLE"
+
+[node name="Description" type="Label" parent="Marisa/HBoxContainer/MarisaDescription" unique_id=1297192829]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "MARISA_DESCRIPTION"
+autowrap_mode = 3
+
+[node name="Sakuya" type="MarginContainer" parent="." unique_id=71162003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1152.0
+offset_right = 1152.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 250
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 250
+theme_override_constants/margin_bottom = 100
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Sakuya" unique_id=2093361417]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="SakuyaPicture" type="TextureRect" parent="Sakuya/HBoxContainer" unique_id=980125347]
+custom_minimum_size = Vector2(225, 448)
+layout_mode = 2
+theme = SubResource("Theme_oeobm")
+texture = ExtResource("2_dd54q")
+expand_mode = 1
+
+[node name="SakuyaDescription" type="VBoxContainer" parent="Sakuya/HBoxContainer" unique_id=1100755263]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HSeparator" type="HSeparator" parent="Sakuya/HBoxContainer/SakuyaDescription" unique_id=345155309]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Sakuya/HBoxContainer/SakuyaDescription" unique_id=1094646434]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "SAKUYA_NAME"
+
+[node name="Title" type="Label" parent="Sakuya/HBoxContainer/SakuyaDescription" unique_id=713563773]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "SAKUYA_TITLE"
+
+[node name="Description" type="Label" parent="Sakuya/HBoxContainer/SakuyaDescription" unique_id=727145564]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "SAKUYA_DESCRIPTION"
+autowrap_mode = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=101434859]
+libraries/ = SubResource("AnimationLibrary_iixut")

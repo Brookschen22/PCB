@@ -1,6 +1,7 @@
 extends Control
 signal start_screen_finished
 var isSetup = false
+var character_list = []
 
 #func _ready() -> void:
 	#TranslationServer.set_locale("zh_CN")

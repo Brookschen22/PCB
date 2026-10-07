@@ -65,7 +65,7 @@ down={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://Perfect Cherry Blossom.zh_CN.translation")
+locale/translations=PackedStringArray("res://assets/localization/Start Screen.en.translation", "res://assets/localization/Start Screen.zh_CN.translation")
 
 [physics]
 

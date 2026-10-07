@@ -1,6 +1,6 @@
 extends Panel
 const NUMBER_OF_CHARACTERS = 3
-var current_character
+var current_character = get_children()
 
 
 func _ready() -> void:
