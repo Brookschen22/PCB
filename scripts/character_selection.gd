@@ -1,27 +1,63 @@
 extends Panel
-const NUMBER_OF_CHARACTERS = 3
-var current_character = get_children()
+var current_character = 0
+@onready var characters = $Characters.get_children()
+var tween: Tween
 
 
 func _ready() -> void:
-	current_character = 1
-
+	current_character = 0
+	
 
 func _input(event):
-	print("Character selection: input readed")
+	print_debug("Character selection: input readed")
 	
 	if event.is_action_pressed("left"):
-		print("Character selection: left pressed")
-		move_to_left()
+		print_debug("Character selection: left pressed")
+		slide()
 	
 	if event.is_action_pressed("right"):
-		print("Character selection: right pressed")
-		move_to_right()
+		print_debug("Character selection: right pressed")
+		slide(false)
 
 
-func move_to_left():
-	pass
+func slide(left=true):
+	print_debug("Slide begins")
+	tween = create_tween()
+	tween.set_parallel(true)
+	if left == true and current_character == 0:
+		return
+	if left == false and current_character == characters.size()-1:
+		return
+	if left:
+		print_debug("Slide left, current character: ", current_character)
+		move_to_left(characters[current_character-1], true)
+		move_to_right(characters[current_character])
+		current_character -= 1
+	else:
+		print_debug("Slide right, current character: ", current_character)
+		move_to_left(characters[current_character])
+		move_to_right(characters[current_character+1], true)
+		current_character += 1
 
 
-func move_to_right():
-	pass
+func move_to_left(node, trans=false):
+	print_debug("Node: ", node)
+	if not trans:
+		tween.tween_property(node, "position", Vector2(-864, 162), 0.2)
+		tween.tween_property(node, "scale", Vector2(0.5, 0.5), 0.2)
+	else:
+		tween.tween_property(node, "position", Vector2(0, 0), 0.2)
+		tween.tween_property(node, "scale", Vector2(1, 1), 0.2)
+
+
+func move_to_right(node, trans=false):
+	print_debug("Node: ", node)
+	if not trans:
+		tween.tween_property(node, "position", Vector2(1440, 162), 0.2)
+		tween.tween_property(node, "scale", Vector2(0.5, 0.5), 0.2)
+	else:
+		tween.tween_property(node, "position", Vector2(0, 0), 0.2)
+		tween.tween_property(node, "scale", Vector2(1, 1), 0.2)
+	
+
+	
