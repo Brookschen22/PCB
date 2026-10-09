@@ -9,8 +9,6 @@ func _ready() -> void:
 	
 
 func _input(event):
-	print_debug("Character selection: input readed")
-	
 	if event.is_action_pressed("left"):
 		print_debug("Character selection: left pressed")
 		slide()
@@ -60,4 +58,21 @@ func move_to_right(node, trans=false):
 		tween.tween_property(node, "scale", Vector2(1, 1), 0.2)
 	
 
-	
+#func _on_left_pressed(toggled_on: bool) -> void:
+	#print_debug("Pressed")
+	#slide()
+#
+#
+#func _on_right_pressed(toggled_on: bool) -> void:
+	#print_debug("Pressed")
+	#slide(false)
+
+
+func _on_left_pressed() -> void:
+	print_debug("Pressed")
+	slide()
+
+
+func _on_right_pressed() -> void:
+	print_debug("Pressed")
+	slide(false)

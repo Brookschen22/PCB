@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://bn735f30b34h3" path="res://assets/fonts/zpix.ttf" id="1_o5bvq"]
 [ext_resource type="Script" uid="uid://bbqceooq80f3r" path="res://scripts/character_selection.gd" id="1_q54je"]
 [ext_resource type="Texture2D" uid="uid://wnu3se8wxlg0" path="res://assets/placeholder/download.jpeg" id="2_dd54q"]
+[ext_resource type="Texture2D" uid="uid://dn2jl8fxflytl" path="res://assets/placeholder/images (1).png" id="4_l56u2"]
 
 [sub_resource type="Theme" id="Theme_dd54q"]
 default_font = ExtResource("1_o5bvq")
@@ -11,167 +12,6 @@ default_font = ExtResource("1_o5bvq")
 bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Theme" id="Theme_oeobm"]
-
-[sub_resource type="Animation" id="Animation_wh1ae"]
-resource_name = "Reimu_left"
-length = 0.25
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Characters/Reimu:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-864, 162)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Characters/Reimu:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.5, 0.5)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_iixut"]
-_data = {
-&"Reimu_left": SubResource("Animation_wh1ae")
-}
-
-[sub_resource type="Animation" id="Animation_o5bvq"]
-resource_name = "Marisa_left"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Characters/Marisa:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-864, 162)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Characters/Marisa:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.5, 0.5)]
-}
-
-[sub_resource type="Animation" id="Animation_l56u2"]
-resource_name = "Marisa_right"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Characters/Marisa:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(1140, 162)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Characters/Marisa:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.5, 0.5)]
-}
-
-[sub_resource type="Animation" id="Animation_7xed0"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Characters/Marisa:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1152, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Characters/Marisa:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_wh1ae"]
-_data = {
-&"Marisa_left": SubResource("Animation_o5bvq"),
-&"Marisa_right": SubResource("Animation_l56u2"),
-&"RESET": SubResource("Animation_7xed0")
-}
-
-[sub_resource type="Animation" id="Animation_cqj7k"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Characters/Sakuya:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1152, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_iixut"]
-resource_name = "Sakuya_right"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Characters/Sakuya:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(1440, 162)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_dv8bk"]
-_data = {
-&"RESET": SubResource("Animation_cqj7k"),
-&"Sakuya_right": SubResource("Animation_iixut")
-}
 
 [node name="CharacterSelection" type="Panel" unique_id=1466809853]
 anchors_preset = 15
@@ -245,11 +85,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1152.0
-offset_right = 2264.0
-offset_bottom = 608.0
+offset_left = 1440.0
+offset_top = 162.0
+offset_right = 2552.0
+offset_bottom = 770.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.5, 0.5)
 theme_override_constants/margin_left = 250
 theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 250
@@ -298,9 +140,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1152.0
-offset_right = 2264.0
-offset_bottom = 608.0
+offset_left = 1440.0
+offset_top = 162.0
+offset_right = 2552.0
+offset_bottom = 770.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.5, 0.5)
@@ -347,23 +190,38 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "SAKUYA_DESCRIPTION"
 autowrap_mode = 3
 
-[node name="ReimuAnimation" type="AnimationPlayer" parent="." unique_id=101434859]
-libraries/ = SubResource("AnimationLibrary_iixut")
-
-[node name="MarisaAnimation" type="AnimationPlayer" parent="." unique_id=1737186188]
-root_node = NodePath("../ReimuAnimation")
-libraries/ = SubResource("AnimationLibrary_wh1ae")
-
-[node name="SakuyaAnimation" type="AnimationPlayer" parent="." unique_id=1713248550]
-root_node = NodePath("../MarisaAnimation")
-libraries/ = SubResource("AnimationLibrary_dv8bk")
-
 [node name="Left" type="TextureButton" parent="." unique_id=2042223961]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = 300.0
+offset_right = -1000.0
+offset_bottom = -300.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_l56u2")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Right" type="TextureButton" parent="." unique_id=935728086]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1000.0
+offset_top = 300.0
+offset_right = -100.0
+offset_bottom = -300.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_l56u2")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="Left" to="." method="_on_left_pressed"]
+[connection signal="pressed" from="Right" to="." method="_on_right_pressed"]
