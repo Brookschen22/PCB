@@ -3,18 +3,8 @@ signal setting_closed
 var isSetup = false
 var setting_data = SaveSetting.read_setting()
 
-#func _ready() -> void:
-	#setting_data = SaveSetting.default_setting_data
-	#TranslationServer.set_locale("zh_s")
-	#display_settings()
 
-func display_settings():
-	if not isSetup:
-		print("Setup setting panel")
-		setup()
-
-func setup():
-	isSetup = true
+func _ready():
 	$MarginContainer/AllItems/SettingPanelTitle.text = tr("SETTING_PANEL_TITLE")
 	$MarginContainer/AllItems/HBoxContainer/Buttons/MusicVolumeLabel.text = tr("MUSIC_VOLUME_LABEL")
 	$MarginContainer/AllItems/HBoxContainer/Buttons/SoundEffectsVolumeLabel.text = tr("SOUND_EFFECTS_VOLUME_LABEL")

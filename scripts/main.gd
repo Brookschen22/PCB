@@ -1,5 +1,8 @@
 extends Node
 var settings_data = SaveSetting.read_setting()
+var START_SCREEN = preload("res://scenes/start_screen.tscn")
+var MAIN_SCREEN = preload("res://scenes/main_screen.tscn")
+
 
 func _ready() -> void:
 	print("Setting Data: %s", settings_data)
@@ -11,7 +14,28 @@ func _ready() -> void:
 	print("Play MainMenu music")
 	set_settings()
 	print("Finish setting settings")
-	$GUI/MainScreen.display_main_screen()
+	
+	print_debug("Run start screen")
+	await run_start_screen()
+
+	print_debug("Run main screen")
+	await run_main_screen()
+	
+
+func run_start_screen():
+	var start_screen = START_SCREEN.instantiate()
+	add_child(start_screen)
+	await start_screen.start_screen_finished
+	print_debug("Start screen finished")
+	start_screen.queue_free()
+
+
+func run_main_screen():
+	var main_screen = MAIN_SCREEN.instantiate()
+	add_child(main_screen)
+	await main_screen.main_screen_finished
+	main_screen.queue_free()
+
 
 func set_settings():
 	if not settings_data:

@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://2rwyi4k3bkxe"]
 
 [ext_resource type="Script" uid="uid://dyip1g11n3lbo" path="res://scripts/main.gd" id="1_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://bt05smu8bbgmc" path="res://scenes/main_screen.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://c5nkfgplakpcb" path="res://scenes/audio_player.tscn" id="3_sugp2"]
 
 [node name="Main" type="Node" unique_id=1206186107]
 script = ExtResource("1_0wfyh")
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=237183725]
-
-[node name="MainScreen" parent="GUI" unique_id=1107982127 instance=ExtResource("2_sugp2")]
-z_index = 3
 
 [node name="AudioPlayer" parent="." unique_id=1920590570 instance=ExtResource("3_sugp2")]
