@@ -5,22 +5,15 @@ var setting_data = SaveSetting.read_setting()
 
 
 func _ready():
-	$MarginContainer/AllItems/SettingPanelTitle.text = tr("SETTING_PANEL_TITLE")
-	$MarginContainer/AllItems/HBoxContainer/Buttons/MusicVolumeLabel.text = tr("MUSIC_VOLUME_LABEL")
-	$MarginContainer/AllItems/HBoxContainer/Buttons/SoundEffectsVolumeLabel.text = tr("SOUND_EFFECTS_VOLUME_LABEL")
-	$MarginContainer/AllItems/HBoxContainer/Buttons/LanguageLabel.text = tr("LANGUAGE_LABEL")
-	$MarginContainer/AllItems/HBoxContainer/Buttons/LanguageOption.add_item(tr("LANGUAGE_ENGLISH"))
-	$MarginContainer/AllItems/HBoxContainer/Buttons/LanguageOption.add_item(tr("LANGUAGE_CHINESE"))
-	$MarginContainer/AllItems/HBoxContainer/Buttons/FullscreenLabel.text = tr("FULLSCREEN_LABEL")
-	$MarginContainer/AllItems/HBoxContainer/Buttons/ResolutionLabel.text = tr("RESOLUTION_LABEL")
-	$MarginContainer/AllItems/Notice.text = tr("SETTING_NOTICE")
-	print("Translate setting text")
 	Global.set_all_font_size(get_node("MarginContainer/AllItems/HBoxContainer/Buttons"), 20)
 	Global.set_all_font_size(get_node("MarginContainer/AllItems/SettingPanelTitle"), 28)
 	Global.set_all_font_size(get_node("MarginContainer/AllItems/SettingPanelTitle"), 20)
 	Global.set_font(get_node("MarginContainer"))
-	Global.set_all_text_color(get_node("MarginContainer"), Color.BLACK)
+	Global.set_all_text_color(get_node("MarginContainer"), Color.BLACK)	
 	print("Set setting font color and size")
+	
+	set_popup()
+	
 	if not setting_data:
 		print("Setting data is empty, read default data")
 		setting_data = SaveSetting.default_setting_data
@@ -43,6 +36,31 @@ func save():
 		$MarginContainer/AllItems/HBoxContainer/Buttons/LanguageOption.get_selected_id(),
 		$MarginContainer/AllItems/HBoxContainer/Buttons/FullscreenCheck.button_pressed,
 		$MarginContainer/AllItems/HBoxContainer/Buttons/ResolutionOption.get_selected_id())
+
+
+func make_style(png: Texture2D):
+	var tex = StyleBoxTexture.new()
+	tex.texture = png
+	tex.texture_margin_bottom = 8
+	tex.texture_margin_left = 8
+	tex.texture_margin_right = 8
+	tex.texture_margin_top = 8
+	return tex
+
+
+func set_popup():
+	var popup = $MarginContainer/AllItems/HBoxContainer/Buttons/LanguageOption.get_popup()
+	popup.add_theme_color_override("font_color", Color.BLACK)
+	popup.add_theme_color_override("font_hover_color", Color.BLACK)
+	popup.add_theme_stylebox_override("panel", make_style(preload("res://assets/Textures/basedot.png")))
+	popup.add_theme_icon_override("radio_checked", preload("res://assets/Textures/checked.png"))
+	popup.add_theme_icon_override("radio_unchecked", preload("res://assets/Textures/basedot.png"))
+	popup = $MarginContainer/AllItems/HBoxContainer/Buttons/ResolutionOption.get_popup()
+	popup.add_theme_color_override("font_color", Color.BLACK)
+	popup.add_theme_color_override("font_hover_color", Color.BLACK)
+	popup.add_theme_stylebox_override("panel", make_style(preload("res://assets/Textures/basedot.png")))
+	popup.add_theme_icon_override("radio_checked", preload("res://assets/Textures/checked.png"))
+	popup.add_theme_icon_override("radio_unchecked", preload("res://assets/Textures/basedot.png"))
 
 
 func _on_music_volume_slider_value_changed(value: float) -> void:

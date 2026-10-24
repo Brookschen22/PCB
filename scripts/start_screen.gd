@@ -5,12 +5,7 @@ var character_list = []
 
 func _ready() -> void:
 	
-	print("Start displaying start screen")
-	$Declaration.text = tr("START_SCREEN_LABEL")
-	print("Translate start screen text")
-	Global.set_font(get_node("Declaration"))
-	print("Set start screen font")
-	
+	print("Start displaying start screen")	
 	Global.game_state = Global.GameState.STARTSCREEN
 	print("Set gamestate to startscreen")
 	$AnimationPlayer.play("new_animation")

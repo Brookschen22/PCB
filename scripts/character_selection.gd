@@ -6,6 +6,8 @@ var tween: Tween
 
 func _ready() -> void:
 	current_character = 0
+	self.modulate.a = 0;
+	create_tween().tween_property(self, "modulate:a", 1.0, 0.3)
 	
 
 func _input(event):
@@ -16,6 +18,10 @@ func _input(event):
 	if event.is_action_pressed("right"):
 		print_debug("Character selection: right pressed")
 		slide(false)
+	
+	if event.is_action_pressed("back"):
+		print_debug("Esc pressed")
+		$Back.emit_signal("pressed")
 
 
 func slide(left=true):
@@ -56,16 +62,6 @@ func move_to_right(node, trans=false):
 	else:
 		tween.tween_property(node, "position", Vector2(0, 0), 0.2)
 		tween.tween_property(node, "scale", Vector2(1, 1), 0.2)
-	
-
-#func _on_left_pressed(toggled_on: bool) -> void:
-	#print_debug("Pressed")
-	#slide()
-#
-#
-#func _on_right_pressed(toggled_on: bool) -> void:
-	#print_debug("Pressed")
-	#slide(false)
 
 
 func _on_left_pressed() -> void:
@@ -76,3 +72,8 @@ func _on_left_pressed() -> void:
 func _on_right_pressed() -> void:
 	print_debug("Pressed")
 	slide(false)
+
+
+func _on_back_pressed() -> void:
+	await create_tween().tween_property(self, "modulate:a", 0.0, 0.3)
+	queue_free()

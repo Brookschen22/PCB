@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://4pgmn0bte1og"]
 
 [ext_resource type="Script" uid="uid://diwfxhvcbh7yq" path="res://scripts/start_screen.gd" id="1_tx5wa"]
+[ext_resource type="FontFile" uid="uid://bn735f30b34h3" path="res://assets/fonts/zpix.ttf" id="2_o7i0r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_he1sj"]
 bg_color = Color(1, 1, 1, 1)
@@ -69,6 +70,7 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_o7i0r")
 theme_override_font_sizes/font_size = 50
 text = "START_SCREEN_LABEL"
 horizontal_alignment = 1

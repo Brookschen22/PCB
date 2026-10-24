@@ -2,6 +2,7 @@ extends Control
 signal main_screen_finished
 signal game_start_pressed
 var SETTING_PANEL = preload("res://scenes/setting_panel.tscn")
+var CHARACTER_SELECTION = preload("res://scenes/character_selection.tscn")
 
 func display_main_screen():
 	Global.game_state = Global.GameState.MAINMENU
@@ -42,8 +43,17 @@ func continue_main_menu():
 
 	
 func _on_game_start_button_pressed() -> void:
-	print("Game start pressed")
+	print_debug("Game start pressed")
 	emit_signal("game_start_pressed")
+	var character_selection = CHARACTER_SELECTION.instantiate()
+	add_child(character_selection)
+	create_tween().tween_property($Background, "modulate:a", 0.0, 0.3)
+	create_tween().tween_property($Title, "modulate:a", 0.0, 0.3)
+	create_tween().tween_property($Menu, "modulate:a", 0.0, 0.3)
+	await character_selection.get_node("Back").pressed
+	create_tween().tween_property($Background, "modulate:a", 1.0, 0.3)
+	create_tween().tween_property($Title, "modulate:a", 1.0, 0.3)
+	create_tween().tween_property($Menu, "modulate:a", 1.0, 0.3)
 
 func _on_settings_button_pressed() -> void:
 	print_debug("Setting pressed")

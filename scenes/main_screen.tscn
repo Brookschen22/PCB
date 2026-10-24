@@ -1,10 +1,34 @@
 [gd_scene format=4 uid="uid://bt05smu8bbgmc"]
 
 [ext_resource type="Script" uid="uid://dble5xfbdk2ld" path="res://scripts/main_screen.gd" id="1_kusfh"]
-[ext_resource type="Texture2D" uid="uid://buvivxbuwe378" path="res://assets/placeholder/images.png" id="2_lushf"]
+[ext_resource type="Texture2D" uid="uid://clavk4q83hc1k" path="res://assets/Textures/titlescreen.png" id="2_lushf"]
 [ext_resource type="Texture2D" uid="uid://dn2jl8fxflytl" path="res://assets/placeholder/images (1).png" id="3_w87pm"]
+[ext_resource type="Texture2D" uid="uid://cp7rhivhdhl2q" path="res://assets/Textures/basicframe.png" id="4_lushf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a46j4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3cidl"]
+texture = ExtResource("4_lushf")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lushf"]
+texture = ExtResource("4_lushf")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+modulate_color = Color(0.5132325, 0.513233, 0.51323277, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w87pm"]
+texture = ExtResource("4_lushf")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+modulate_color = Color(0.89708984, 0.8970898, 0.89708984, 1)
 
 [sub_resource type="Image" id="Image_w87pm"]
 data = {
@@ -306,6 +330,22 @@ cache/0/31/0/glyphs/126/size = Vector2(14, 18)
 cache/0/31/0/glyphs/126/uv_rect = Rect2(42, 1, 14, 18)
 cache/0/31/0/glyphs/126/texture_idx = 0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a46j4"]
+texture = ExtResource("4_lushf")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+modulate_color = Color(0.89708984, 0.8970898, 0.89708984, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_23dc1"]
+texture = ExtResource("4_lushf")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+modulate_color = Color(0.89708984, 0.8970898, 0.89708984, 1)
+
 [sub_resource type="Animation" id="Animation_23dc1"]
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -414,6 +454,7 @@ mouse_filter = 2
 texture = ExtResource("2_lushf")
 
 [node name="Title" type="TextureRect" parent="." unique_id=55736939]
+visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = -1
@@ -426,7 +467,6 @@ expand_mode = 1
 
 [node name="Menu" type="VBoxContainer" parent="." unique_id=32629313]
 modulate = Color(1, 1, 1, 0)
-custom_minimum_size = Vector2(220, 300)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -441,12 +481,12 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 30
 
-[node name="GameStartButton" type="TextureButton" parent="Menu" unique_id=1401825090]
-custom_minimum_size = Vector2(180, 80)
+[node name="GameStartButton" type="Button" parent="Menu" unique_id=1700407556]
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-texture_normal = ExtResource("3_w87pm")
-ignore_texture_size = true
-stretch_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_3cidl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lushf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_w87pm")
 
 [node name="GameStartLabel" type="Label" parent="Menu/GameStartButton" unique_id=1114120466]
 layout_mode = 1
@@ -468,12 +508,12 @@ text = "Game Start"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SettingsButton" type="TextureButton" parent="Menu" unique_id=495000430]
+[node name="SettingsButton" type="Button" parent="Menu" unique_id=1280155906]
 custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
-texture_normal = ExtResource("3_w87pm")
-ignore_texture_size = true
-stretch_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_3cidl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lushf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a46j4")
 
 [node name="SettingsLabel" type="Label" parent="Menu/SettingsButton" unique_id=357973604]
 layout_mode = 1
@@ -495,12 +535,12 @@ text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ExitGameButton" type="TextureButton" parent="Menu" unique_id=544883865]
+[node name="ExitGameButton" type="Button" parent="Menu" unique_id=1693863989]
 custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
-texture_normal = ExtResource("3_w87pm")
-ignore_texture_size = true
-stretch_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_3cidl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lushf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_23dc1")
 
 [node name="ExitGameLabel" type="Label" parent="Menu/ExitGameButton" unique_id=700371759]
 layout_mode = 1
