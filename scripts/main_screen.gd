@@ -9,6 +9,7 @@ func display_main_screen():
 	print("Set game state to MainMenu")
 	$AnimationPlayer.play("new_animation")
 	print("Main screen animation play")
+	
 
 
 func _ready() -> void:
@@ -21,6 +22,8 @@ func _ready() -> void:
 	Global.set_all_font_size(get_node("Menu"), 25)
 	print("Set main screen text color and font")
 	display_main_screen()
+	Global.game_start.connect(start_game)
+	
 
 func suspend_main_menu():
 	$Background.modulate = Color(0.7, 0.7, 0.7, 1.0)
@@ -55,6 +58,7 @@ func _on_game_start_button_pressed() -> void:
 	create_tween().tween_property($Title, "modulate:a", 1.0, 0.3)
 	create_tween().tween_property($Menu, "modulate:a", 1.0, 0.3)
 
+
 func _on_settings_button_pressed() -> void:
 	print_debug("Setting pressed")
 	var setting_panel = SETTING_PANEL.instantiate()
@@ -70,3 +74,7 @@ func _on_settings_button_pressed() -> void:
 func _on_exit_game_button_pressed() -> void:
 	print("Exit game pressed")
 	get_tree().quit()
+
+
+func start_game():
+	queue_free()

@@ -2,12 +2,17 @@ extends Node
 var game_state: GameState
 var font = load("res://assets/fonts/zpix.ttf")
 var sound_effect_volume = 100
+var character_selected = null
+signal game_start
 
 enum GameState{
 	STARTSCREEN,
 	MAINMENU,
 	RUNNING
 }
+
+const STAGE1INDEX = 0
+
 
 func set_all_font_size(node, size: float):
 	if node is Label:

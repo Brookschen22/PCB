@@ -17,6 +17,12 @@ bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Theme" id="Theme_oeobm"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3cidl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e6xvy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_371lb"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3cidl"]
 texture = ExtResource("4_7xed0")
 
@@ -72,6 +78,23 @@ theme = SubResource("Theme_dd54q")
 theme_override_styles/panel = SubResource("StyleBoxFlat_fhc70")
 script = ExtResource("1_q54je")
 
+[node name="CharacterSelection" type="Label" parent="." unique_id=1894946120]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.5
+offset_top = 40.0
+offset_right = 100.5
+offset_bottom = 18.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "CHARACTER_SELECTION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Characters" type="Control" parent="." unique_id=553879026]
 anchors_preset = 0
 offset_right = 40.0
@@ -113,6 +136,7 @@ theme_override_constants/separation = 20
 [node name="HSeparator" type="HSeparator" parent="Characters/Reimu/HBoxContainer/ReimuDescription" unique_id=1851715816]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_3cidl")
 
 [node name="Name" type="Label" parent="Characters/Reimu/HBoxContainer/ReimuDescription" unique_id=1303619908]
 custom_minimum_size = Vector2(0, 40)
@@ -168,6 +192,7 @@ theme_override_constants/separation = 20
 [node name="HSeparator" type="HSeparator" parent="Characters/Marisa/HBoxContainer/MarisaDescription" unique_id=1770014937]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_e6xvy")
 
 [node name="Name" type="Label" parent="Characters/Marisa/HBoxContainer/MarisaDescription" unique_id=38531737]
 custom_minimum_size = Vector2(0, 60)
@@ -223,6 +248,7 @@ theme_override_constants/separation = 20
 [node name="HSeparator" type="HSeparator" parent="Characters/Sakuya/HBoxContainer/SakuyaDescription" unique_id=345155309]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_371lb")
 
 [node name="Name" type="Label" parent="Characters/Sakuya/HBoxContainer/SakuyaDescription" unique_id=1094646434]
 custom_minimum_size = Vector2(0, 60)

@@ -2,6 +2,7 @@ extends Panel
 var current_character = 0
 @onready var characters = $Characters.get_children()
 var tween: Tween
+var parent = get_parent()
 
 
 func _ready() -> void:
@@ -22,7 +23,15 @@ func _input(event):
 	if event.is_action_pressed("back"):
 		print_debug("Esc pressed")
 		$Back.emit_signal("pressed")
-
+	
+	if event.is_action_pressed("confirm"):
+		var selected = characters[current_character]
+		print_debug("character confirmed: %s" % selected)
+		Global.character_selected = current_character
+		tween = create_tween()
+		await tween.tween_property(parent, "modulate:a", 0, 1.0)
+		Global.emit_signal("game_start")
+		
 
 func slide(left=true):
 	print_debug("Slide begins")

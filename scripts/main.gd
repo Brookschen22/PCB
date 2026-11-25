@@ -2,6 +2,8 @@ extends Node
 var settings_data = SaveSetting.read_setting()
 var START_SCREEN = preload("res://scenes/start_screen.tscn")
 var MAIN_SCREEN = preload("res://scenes/main_screen.tscn")
+var GAME_MAP_PANEL = preload("res://scenes/game_map_panel.tscn")
+
 
 
 func _ready() -> void:
@@ -14,12 +16,14 @@ func _ready() -> void:
 	print("Play MainMenu music")
 	set_settings()
 	print("Finish setting settings")
+	Global.game_start.connect(game_start)
 	
 	print_debug("Run start screen")
 	await run_start_screen()
 
 	print_debug("Run main screen")
 	await run_main_screen()
+	
 	
 
 func run_start_screen():
@@ -35,6 +39,10 @@ func run_main_screen():
 	add_child(main_screen)
 	await main_screen.main_screen_finished
 	main_screen.queue_free()
+
+
+#func game_start():
+	
 
 
 func set_settings():
@@ -65,11 +73,17 @@ func set_settings():
 	print("Set resolution to choice %d", settings_data["resolution"])
 
 
+func game_start():
+	var game_map_panel = GAME_MAP_PANEL.instantiate()
+	add_child(game_map_panel)
+
+
 func music_stop():
 	for i in $AudioPlayer/MusicPlayer.get_children():
 		if i.is_playing():
 			i.stop()
 			print("Stop music %s", i)
+			
 			
 func music_play(music_state):
 	match music_state:
